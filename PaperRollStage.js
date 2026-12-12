@@ -119,6 +119,7 @@ export class PaperRollStage {
       uniform float uTime;
       uniform float uHover;
       uniform float uStep;
+      uniform float uFlatScale;
 
       varying vec2 vUv;
       varying float vHover;
@@ -144,7 +145,7 @@ export class PaperRollStage {
 
         // Smooth horizontal peel wave flattens & scales sheet toward viewer on hover
         float peel = smoothstep(0.0, 1.0, clamp((uHover * 1.45 - uv.x * 0.45), 0.0, 1.0));
-        vec3 flatCard = vec3(position.x * 1.48, position.y * 1.48, 0.72);
+        vec3 flatCard = vec3(position.x * uFlatScale, position.y * uFlatScale, 0.72);
         vec3 finalPos = mix(rolled, flatCard, peel);
 
         gl_Position = projectionMatrix * modelViewMatrix * vec4(finalPos, 1.0);
@@ -179,7 +180,8 @@ export class PaperRollStage {
           uTime: { value: 0 },
           uHover: { value: 0 },
           uDim: { value: 1 },
-          uStep: { value: 1.38 }
+          uStep: { value: 1.38 },
+          uFlatScale: { value: 1.48 }
         },
         vertexShader,
         fragmentShader
@@ -248,7 +250,18 @@ export class PaperRollStage {
     if (!parent) return;
     const w = parent.clientWidth || window.innerWidth;
     const h = parent.clientHeight || window.innerHeight;
-    this.camera.aspect = w / h;
+    const aspect = w / h;
+    this.camera.aspect = aspect;
+
+    // Pull camera back & tighten flat/lead geometry on narrow portrait mobile screens so sheets never clip edges
+    const isPortrait = aspect < 0.85;
+    this.camera.position.z = isPortrait ? Math.min(3.55, 1.52 / Math.max(0.42, aspect)) : 2.35;
+    this.cards.forEach((c) => {
+      c.mat.uniforms.uLead.value = isPortrait ? 0.56 : 0.88;
+      c.mat.uniforms.uFlatScale.value = isPortrait ? 1.14 : 1.48;
+      c.mat.uniforms.uStep.value = isPortrait ? 1.44 : 1.38;
+    });
+
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
   }

@@ -81,10 +81,26 @@
       <a href="#capabilities" data-cursor="STACK">CAPABILITIES</a>
       <a href="#works" data-cursor="ROLL">PROJECTS</a>
       <a href="#about" data-cursor="PATH">ABOUT</a>
-      <a href="#skills" data-cursor="CERTS">SKILLS</a>
+      <a href="#skills" data-cursor="SKILLS">SKILLS</a>
+      <a href="#certifications" data-cursor="CERTS">CERTIFICATIONS</a>
       <a href="#contact" data-cursor="TALK">CONTACT</a>
       <button id="btn-resume-open" class="nav-resume" type="button" data-cursor="CV">RESUME</button>
     </nav>
+
+    <div class="mobile-header-actions">
+      <button id="btn-resume-open-mob" class="nav-resume" type="button">RESUME</button>
+      <button id="btn-mob-menu" class="mob-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer">MENU</button>
+    </div>
+  </header>
+
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <a href="#capabilities">01 // CAPABILITIES</a>
+    <a href="#works">02 // PROJECTS (PAPER ROLL)</a>
+    <a href="#about">03 // ABOUT &amp; PORTRAIT</a>
+    <a href="#skills">04 // SKILLS (FORWARD)</a>
+    <a href="#certifications">05 // CERTIFICATIONS (FORWARD)</a>
+    <a href="#contact">06 // CONTACT</a>
+  </nav>
   </header>
 
   <main id="smooth-content">
@@ -182,7 +198,8 @@
       <div class="works-sticky">
         <div class="works-top-bar">
           <span class="mono-tag tag-red">02 // SELECTED WORKS · PAPER ROLL</span>
-          <span class="works-hint mono-tag">SCROLL TO UNROLL · HOVER SHEET TO PEEL · CLICK TO INSPECT</span>
+          <span class="works-hint mono-tag desktop-hint">SCROLL TO UNROLL · HOVER SHEET TO PEEL · CLICK TO INSPECT</span>
+          <span class="works-hint mono-tag mobile-hint">SCROLL TO UNROLL · TAP SHEET OR BUTTON TO INSPECT</span>
         </div>
 
         <!-- 3D Helical Paper Roll WebGL Stage (animaticss.com style) -->
@@ -225,8 +242,9 @@
       <div class="container about-grid">
         <div class="about-photo-col" data-thread-anchor="portrait">
           <span class="mono-tag tag-red">03 // HUMAN IMPRINT</span>
-          <div class="studio-photo-mount" id="portrait-frame" data-cursor="TOUCH">
-            <div class="studio-mat">
+          <div class="arch-photo-wrap" id="portrait-frame" data-cursor="TOUCH">
+            <div class="arch-outer-ring" aria-hidden="true"></div>
+            <div class="arch-mat">
               <div class="portrait-shake-layer" id="portrait-shake-layer">
                 <img
                   src="./abilash-portrait.jpg"
@@ -236,7 +254,7 @@
                 <div class="studio-rim-vignette" aria-hidden="true"></div>
               </div>
             </div>
-            <div class="studio-plate-meta">
+            <div class="arch-plate-badge">
               <span>PLATE 01 · ABILASH A</span>
               <span>TRICHY, TAMIL NADU</span>
             </div>
@@ -280,53 +298,129 @@
       </div>
     </section>
 
-    <!-- SECTION 5: SKILLS & CERTIFICATIONS (#050505 Black — Replaces Achievements) -->
-    <section id="skills" class="skills-section section-dark">
-      <div class="container" data-thread-anchor="skills">
-        <div class="skills-head">
-          <span class="mono-tag tag-red">04 // ARSENAL &amp; CREDENTIALS</span>
-          <h2 class="display-h2 propagande-heading">SKILLS &amp;<br />CERTIFICATIONS</h2>
-        </div>
-
-        <div class="skills-layout">
-          <div class="skills-box">
-            <h3 class="mono-tag tag-red">CORE COMPETENCIES</h3>
-            <div class="skill-group">
-              <span class="mono-tag">FRONTEND</span>
-              <p>HTML5 · CSS3 · JavaScript · React.js · Three.js</p>
-            </div>
-            <div class="skill-group">
-              <span class="mono-tag">BACKEND</span>
-              <p>Node.js · Express.js · Python · Flask · RESTful APIs</p>
-            </div>
-            <div class="skill-group">
-              <span class="mono-tag">DATABASE &amp; AI</span>
-              <p>MySQL · MongoDB · SQLite · TensorFlow (WIP) · Scikit-learn (WIP)</p>
-            </div>
-            <div class="skill-group">
-              <span class="mono-tag">TOOLS &amp; CRAFT</span>
-              <p>Git · GitHub · VS Code · Problem Solving · Analytical Thinking</p>
-            </div>
+    <!-- SECTION 5: SKILLS ALONE — FORWARD Z-DEPTH EXPLORATION (#050505 Black) -->
+    <section id="skills" class="forward-deck-section section-dark">
+      <div class="deck-anchor-top" data-thread-anchor="skillsTop" aria-hidden="true"></div>
+      <div class="deck-anchor-bot" data-thread-anchor="skillsBot" aria-hidden="true"></div>
+      <div class="forward-deck-sticky">
+        <div class="deck-header">
+          <div>
+            <span class="mono-tag tag-red">04 // TECHNICAL ARSENAL · SCROLL FORWARD</span>
+            <h2 class="display-h2 propagande-heading">SKILLS</h2>
           </div>
-
-          <div class="certs-box">
-            <h3 class="mono-tag tag-red">CERTIFICATIONS &amp; TRAINING</h3>
-            <div class="cert-row">
-              <span class="mono-tag">2026</span>
-              <div>
-                <h4>Full Stack Development</h4>
-                <p>Orvionar Tech — End-to-end React, Node.js, Express, auth &amp; databases.</p>
-              </div>
-            </div>
-            <div class="cert-row">
-              <span class="mono-tag">2025</span>
-              <div>
-                <h4>Typewriting in English (Junior &amp; Senior)</h4>
-                <p>Certified precision &amp; speed across both Junior and Senior grades.</p>
-              </div>
+          <div class="deck-controls">
+            <span class="mono-tag deck-counter" id="skills-counter">01 / 04</span>
+            <div class="deck-dots" id="skills-dots">
+              <button type="button" class="deck-dot is-active" data-step="0" aria-label="Skill 1"></button>
+              <button type="button" class="deck-dot" data-step="1" aria-label="Skill 2"></button>
+              <button type="button" class="deck-dot" data-step="2" aria-label="Skill 3"></button>
+              <button type="button" class="deck-dot" data-step="3" aria-label="Skill 4"></button>
             </div>
           </div>
         </div>
+
+        <div class="forward-stage" id="skills-stage">
+          <article class="z-card" data-z-card>
+            <span class="mono-tag tag-red">LAYER 01 // INTERFACE</span>
+            <h3>Frontend Engineering</h3>
+            <p class="z-card-desc">Building responsive, accessible, component-driven web interfaces with semantic structure and fluid motion.</p>
+            <div class="z-tags">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript (ES6+)</span><span>React.js</span><span>Three.js</span>
+            </div>
+          </article>
+
+          <article class="z-card" data-z-card>
+            <span class="mono-tag tag-red">LAYER 02 // SERVER</span>
+            <h3>Backend &amp; REST APIs</h3>
+            <p class="z-card-desc">Designing clean client-server API endpoints, authentication workflows, and protected application routes.</p>
+            <div class="z-tags">
+              <span>Node.js</span><span>Express.js</span><span>Python</span><span>Flask</span><span>RESTful APIs</span>
+            </div>
+          </article>
+
+          <article class="z-card" data-z-card>
+            <span class="mono-tag tag-red">LAYER 03 // DATA &amp; AI</span>
+            <h3>Databases &amp; ML Models</h3>
+            <p class="z-card-desc">Structuring relational &amp; document schemas for CRUD pipelines alongside TensorFlow and Random Forest ML modules.</p>
+            <div class="z-tags">
+              <span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>TensorFlow (WIP)</span><span>Scikit-learn (WIP)</span>
+            </div>
+          </article>
+
+          <article class="z-card" data-z-card>
+            <span class="mono-tag tag-red">LAYER 04 // WORKFLOW</span>
+            <h3>Tools &amp; Core Craft</h3>
+            <p class="z-card-desc">Version control, collaborative code reviews, systematic debugging, and clear technical communication.</p>
+            <div class="z-tags">
+              <span>Git</span><span>GitHub</span><span>VS Code</span><span>Problem Solving</span><span>Analytical Thinking</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="deck-footer-hint mono-tag">SCROLL DOWN TO FLY FORWARD THROUGH SKILLS ↓</div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CERTIFICATIONS ALONE — FORWARD Z-DEPTH EXPLORATION (#F1EEE6 Beige) -->
+    <section id="certifications" class="forward-deck-section certs-deck section-beige">
+      <div class="deck-anchor-top" data-thread-anchor="certsTop" aria-hidden="true"></div>
+      <div class="deck-anchor-bot" data-thread-anchor="certsBot" aria-hidden="true"></div>
+      <div class="forward-deck-sticky">
+        <div class="deck-header">
+          <div>
+            <span class="mono-tag tag-red">05 // CREDENTIALS &amp; EDUCATION · SCROLL FORWARD</span>
+            <h2 class="display-h2 propagande-heading">CERTIFICATIONS</h2>
+          </div>
+          <div class="deck-controls">
+            <span class="mono-tag deck-counter" id="certs-counter">01 / 04</span>
+            <div class="deck-dots" id="certs-dots">
+              <button type="button" class="deck-dot is-active" data-step="0" aria-label="Credential 1"></button>
+              <button type="button" class="deck-dot" data-step="1" aria-label="Credential 2"></button>
+              <button type="button" class="deck-dot" data-step="2" aria-label="Credential 3"></button>
+              <button type="button" class="deck-dot" data-step="3" aria-label="Credential 4"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="forward-stage" id="certs-stage">
+          <article class="z-card z-card-beige" data-z-card>
+            <span class="mono-tag tag-red">CERTIFIED · 2026</span>
+            <h3>Full Stack Development</h3>
+            <p class="z-card-desc">Orvionar Tech — End-to-end training &amp; internship delivery across React, Node.js, Express, REST APIs, authentication, and MongoDB/MySQL.</p>
+            <div class="z-tags">
+              <span>Orvionar Tech</span><span>Full Stack</span><span>2026</span>
+            </div>
+          </article>
+
+          <article class="z-card z-card-beige" data-z-card>
+            <span class="mono-tag tag-red">CERTIFIED · 2025</span>
+            <h3>Typewriting in English (Junior &amp; Senior)</h3>
+            <p class="z-card-desc">Certified high-speed accuracy and keyboard precision across both Junior and Senior English typewriting grades.</p>
+            <div class="z-tags">
+              <span>Junior Grade</span><span>Senior Grade</span><span>2025</span>
+            </div>
+          </article>
+
+          <article class="z-card z-card-beige" data-z-card>
+            <span class="mono-tag tag-red">DEGREE · 2024 – 2027</span>
+            <h3>B.Sc. Computer Science</h3>
+            <p class="z-card-desc">St. Joseph’s College (Autonomous), Tiruchirappalli — CGPA: 6.8/10 with core coursework in Python programming and DBMS.</p>
+            <div class="z-tags">
+              <span>St. Joseph’s College</span><span>CGPA 6.8/10</span><span>Python &amp; DBMS</span>
+            </div>
+          </article>
+
+          <article class="z-card z-card-beige" data-z-card>
+            <span class="mono-tag tag-red">HIGHER SECONDARY · 2023 – 2024</span>
+            <h3>Grade 12 — Science Stream</h3>
+            <p class="z-card-desc">Dalmia Higher Secondary School, Dalmiapuram — Completed higher secondary education in Science with 78%.</p>
+            <div class="z-tags">
+              <span>Dalmia HSS</span><span>78%</span><span>Science</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="deck-footer-hint mono-tag">SCROLL DOWN TO EXPLORE CREDENTIALS FORWARD ↓</div>
       </div>
     </section>
 

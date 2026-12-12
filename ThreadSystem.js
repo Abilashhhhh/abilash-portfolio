@@ -17,7 +17,10 @@ export function initThreadSystem() {
     { el: document.querySelector('[data-thread-anchor="worksMid"]'), side: 0.86, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="worksBot"]'), side: 0.16, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="portrait"]'), side: 0.78, yRatio: 0.45 },
-    { el: document.querySelector('[data-thread-anchor="skills"]'), side: 0.18, yRatio: 0.5 },
+    { el: document.querySelector('[data-thread-anchor="skillsTop"]'), side: 0.2, yRatio: 0.5 },
+    { el: document.querySelector('[data-thread-anchor="skillsBot"]'), side: 0.82, yRatio: 0.5 },
+    { el: document.querySelector('[data-thread-anchor="certsTop"]'), side: 0.18, yRatio: 0.5 },
+    { el: document.querySelector('[data-thread-anchor="certsBot"]'), side: 0.8, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="knot"]'), side: 0.5, yRatio: 0.08 }
   ].filter((a) => a.el);
 
@@ -48,16 +51,18 @@ export function initThreadSystem() {
 
     let d = `M ${sigLeft.x.toFixed(1)} ${sigLeft.y.toFixed(1)} C ${(sigLeft.x + sigRect.width * 0.35).toFixed(1)} ${(sigLeft.y - 10).toFixed(1)}, ${(sigRight.x - sigRect.width * 0.25).toFixed(1)} ${(sigRight.y - 8).toFixed(1)}, ${sigRight.x.toFixed(1)} ${sigRight.y.toFixed(1)}`;
 
+    const clampX = (x) => Math.max(14, Math.min(vw - 14, x));
+
     for (let i = 1; i < docPts.length - 1; i++) {
       const a = docPts[i];
       const b = docPts[i + 1];
       const dy = b.y - a.y;
-      const swing = (i % 2 === 0 ? 1 : -1) * Math.min(180, vw * 0.14);
-      const c1x = a.x + (i === 1 ? 120 : swing * 0.45);
-      const c2x = b.x - swing * 0.45;
+      const swing = (i % 2 === 0 ? 1 : -1) * (vw < 768 ? Math.min(48, vw * 0.1) : Math.min(180, vw * 0.14));
+      const c1x = clampX(a.x + (i === 1 ? (vw < 768 ? 36 : 120) : swing * 0.45));
+      const c2x = clampX(b.x - swing * 0.45);
       const c1y = a.y + (i === 1 ? 18 : dy * 0.48);
       const c2y = b.y - dy * 0.48;
-      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${clampX(b.x).toFixed(1)} ${b.y.toFixed(1)}`;
     }
 
     mainPath.setAttribute('d', d);
