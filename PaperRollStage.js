@@ -86,7 +86,7 @@ export class PaperRollStage {
       alpha: true,
       preserveDrawingBuffer: true
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(64, 16 / 9, 0.1, 30);
@@ -97,6 +97,7 @@ export class PaperRollStage {
     this.velocity = 0;
     this.activeIndex = 0;
     this.hoveredIndex = -1;
+    this.isInView = true;
 
     this.raycaster = new THREE.Raycaster();
     this.pointerNDC = new THREE.Vector2(-10, -10);
@@ -104,8 +105,20 @@ export class PaperRollStage {
     this.cards = [];
     this._setupCards();
     this._bindEvents();
+    this._setupVisibilityObserver();
     this.resize();
     this.animate();
+  }
+
+  _setupVisibilityObserver() {
+    if (!('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        this.isInView = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '200px 0px' }
+    );
+    obs.observe(this.canvas);
   }
 
   _setupCards() {
@@ -268,6 +281,7 @@ export class PaperRollStage {
 
   animate() {
     requestAnimationFrame(() => this.animate());
+    if (!this.isInView) return;
     const t = performance.now() * 0.001;
 
     this.currentPos += (this.targetPos - this.currentPos) * 0.14;

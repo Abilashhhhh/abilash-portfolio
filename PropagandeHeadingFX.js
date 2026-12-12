@@ -43,6 +43,15 @@ export function initPropagandeHeadings() {
 
   headings.forEach((h) => wrapNodes(h));
 
+  let runningLoop = false;
+
+  const wakeHealLoop = () => {
+    if (!runningLoop) {
+      runningLoop = true;
+      requestAnimationFrame(animateHeal);
+    }
+  };
+
   // Track active character heal timers so erosion heals smoothly when cursor stops/leaves
   const charStates = [];
   headings.forEach((heading) => {
@@ -76,15 +85,15 @@ export function initPropagandeHeadings() {
           }
         }
       });
+      wakeHealLoop();
     });
 
     heading.addEventListener('pointerleave', () => {
-      // Temporal healing runs automatically via animation loop
+      wakeHealLoop();
     });
   });
 
   function animateHeal() {
-    requestAnimationFrame(animateHeal);
     let maxEnergy = 0;
 
     for (let i = 0; i < charStates.length; i++) {
@@ -125,7 +134,11 @@ export function initPropagandeHeadings() {
       const anyActive = charStates.some((s) => s.heading === h && s.energy > 0.06);
       if (!anyActive) h.classList.remove('is-eroding');
     });
-  }
 
-  requestAnimationFrame(animateHeal);
+    if (maxEnergy > 0.005) {
+      requestAnimationFrame(animateHeal);
+    } else {
+      runningLoop = false;
+    }
+  }
 }

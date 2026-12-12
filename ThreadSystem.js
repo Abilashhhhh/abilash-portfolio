@@ -27,11 +27,24 @@ export function initThreadSystem() {
   let docPts = [];
   let totalLen = 1;
   let minStartLen = 0;
+  let vh = window.innerHeight;
+  let docMax = 1;
+
+  // Pre-sampled lookup table so scroll frames never touch DOM getPointAtLength or getBoundingClientRect
+  const SAMPLES = 240;
+  let lutLen = new Float32Array(SAMPLES + 1);
+  let lutX = new Float32Array(SAMPLES + 1);
+  let lutY = new Float32Array(SAMPLES + 1);
+  let intentDocTop = 0;
+  let principleDocTops = [];
+  let lastIntentReached = false;
 
   function buildDocumentPath() {
     if (!mainPath || !sigWrap || anchors.length < 2) return;
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const vw = window.innerWidth;
+    vh = window.innerHeight;
+    docMax = Math.max(1, document.documentElement.scrollHeight - vh);
 
     const sigRect = sigWrap.getBoundingClientRect();
     const sigLeft = { x: sigRect.left + 4, y: sigRect.bottom + scrollY + 4 };
@@ -69,17 +82,52 @@ export function initThreadSystem() {
     glowPath.setAttribute('d', d);
     totalLen = mainPath.getTotalLength() || 1;
     minStartLen = Math.min(totalLen, sigRect.width + 210);
-    updateThreadOnScroll();
+
+    mainPath.style.strokeDasharray = `${totalLen}`;
+    glowPath.style.strokeDasharray = `${totalLen}`;
+
+    for (let s = 0; s <= SAMPLES; s++) {
+      const len = (s / SAMPLES) * totalLen;
+      const pt = mainPath.getPointAtLength(len);
+      lutLen[s] = len;
+      lutX[s] = pt.x;
+      lutY[s] = pt.y;
+    }
+
+    if (intentDiagram) {
+      intentDocTop = intentDiagram.getBoundingClientRect().top + scrollY;
+    }
+    principleDocTops = principleItems.map((el) => el.getBoundingClientRect().top + scrollY);
+
+    update(scrollY);
   }
 
-  function updateThreadOnScroll() {
+  function samplePointAtY(targetY) {
+    let lo = 0;
+    let hi = SAMPLES;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (lutY[mid] < targetY) lo = mid + 1;
+      else hi = mid;
+    }
+    const idx = Math.max(1, lo);
+    const y0 = lutY[idx - 1];
+    const y1 = lutY[idx];
+    const frac = y1 !== y0 ? Math.max(0, Math.min(1, (targetY - y0) / (y1 - y0))) : 0;
+
+    return {
+      len: Math.max(minStartLen, lutLen[idx - 1] + (lutLen[idx] - lutLen[idx - 1]) * frac),
+      x: lutX[idx - 1] + (lutX[idx] - lutX[idx - 1]) * frac,
+      y: y0 + (y1 - y0) * frac
+    };
+  }
+
+  function update(scrollY) {
     if (!mainPath || !docGroup || docPts.length < 2) return;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const vh = window.innerHeight;
-    const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
     const progress = Math.max(0, Math.min(1, scrollY / docMax));
 
-    docGroup.setAttribute('transform', `translate(0, ${(-scrollY).toFixed(1)})`);
+    // GPU-composited translation (zero SVG geometry reflow)
+    docGroup.style.transform = `translate3d(0, ${(-scrollY).toFixed(1)}px, 0)`;
 
     const startDocY = docPts[1].y + 80;
     const endDocY = docPts[docPts.length - 1].y;
@@ -89,39 +137,35 @@ export function initThreadSystem() {
         ? endDocY
         : Math.min(endDocY, Math.max(startDocY, scrollY + vh * activeViewportRatio));
 
-    let lo = minStartLen;
-    let hi = totalLen;
-    for (let iter = 0; iter < 16; iter++) {
-      const mid = (lo + hi) * 0.5;
-      const pt = mainPath.getPointAtLength(mid);
-      if (pt.y < targetDocY) lo = mid;
-      else hi = mid;
-    }
-    const activeLen = Math.max(minStartLen, (lo + hi) * 0.5);
+    const sampled = progress >= 0.98
+      ? { len: totalLen, x: lutX[SAMPLES], y: lutY[SAMPLES] }
+      : samplePointAtY(targetDocY);
 
-    mainPath.style.strokeDasharray = `${totalLen}`;
-    mainPath.style.strokeDashoffset = `${Math.max(0, totalLen - activeLen)}`;
-    glowPath.style.strokeDasharray = `${totalLen}`;
-    glowPath.style.strokeDashoffset = `${Math.max(0, totalLen - activeLen)}`;
+    const dashOffset = Math.max(0, totalLen - sampled.len).toFixed(1);
+    mainPath.style.strokeDashoffset = dashOffset;
+    glowPath.style.strokeDashoffset = dashOffset;
 
-    const tip = mainPath.getPointAtLength(activeLen);
-    head.setAttribute('cx', tip.x.toFixed(1));
-    head.setAttribute('cy', tip.y.toFixed(1));
-    headRing.setAttribute('cx', tip.x.toFixed(1));
-    headRing.setAttribute('cy', tip.y.toFixed(1));
+    const tx = sampled.x.toFixed(1);
+    const ty = sampled.y.toFixed(1);
+    head.setAttribute('cx', tx);
+    head.setAttribute('cy', ty);
+    headRing.setAttribute('cx', tx);
+    headRing.setAttribute('cy', ty);
 
     if (intentDiagram) {
-      const ir = intentDiagram.getBoundingClientRect();
-      intentDiagram.classList.toggle('is-reached', ir.top < vh * 0.72);
+      const reached = intentDocTop - scrollY < vh * 0.72;
+      if (reached !== lastIntentReached) {
+        lastIntentReached = reached;
+        intentDiagram.classList.toggle('is-reached', reached);
+      }
     }
 
-    principleItems.forEach((node) => {
-      const nr = node.getBoundingClientRect();
-      node.classList.toggle('is-reached', nr.top < vh * 0.78);
-    });
+    for (let i = 0; i < principleItems.length; i++) {
+      const reached = principleDocTops[i] - scrollY < vh * 0.78;
+      principleItems[i].classList.toggle('is-reached', reached);
+    }
   }
 
-  window.addEventListener('scroll', updateThreadOnScroll, { passive: true });
   window.addEventListener('resize', buildDocumentPath);
   buildDocumentPath();
 
@@ -163,5 +207,5 @@ export function initThreadSystem() {
     });
   }
 
-  return { refresh: buildDocumentPath };
+  return { refresh: buildDocumentPath, update };
 }

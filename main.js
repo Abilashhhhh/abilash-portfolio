@@ -30,17 +30,18 @@ function bootstrap() {
 
   // 1. Intro Signature Preloader ("Abilash A" stroke draw) -> flows into Hero underline thread
   const threadSys = initThreadSystem();
-  runSignatureIntro(() => {
-    threadSys.refresh();
-  });
+  let remeasureAll = () => threadSys.refresh();
+  runSignatureIntro(() => remeasureAll());
 
-  // 2. Lenis Smooth Scroll
+  // 2. Lenis Silky Smooth Scroll Engine (desktop + touch inertia)
   const LenisCtor = window.Lenis;
   const lenis = LenisCtor
     ? new LenisCtor({
-        lerp: 0.085,
+        lerp: 0.068,
         smoothWheel: true,
-        wheelMultiplier: 0.95
+        wheelMultiplier: 0.88,
+        touchMultiplier: 1.25,
+        syncTouch: true
       })
     : null;
 
@@ -138,33 +139,47 @@ function bootstrap() {
     onInspect: openProjectModal
   });
 
-  // Forward Z-Depth Exploration Controller for #skills & #certifications decks
+  // Forward Z-Depth Exploration Controller (pure GPU transform + opacity, cached metrics on resize)
   function createForwardDeck(sectionId, stageId, counterId, dotsId) {
     const section = document.getElementById(sectionId);
     const stage = document.getElementById(stageId);
     const counter = document.getElementById(counterId);
     const dots = Array.from(document.querySelectorAll(`#${dotsId} .deck-dot`));
-    if (!section || !stage) return () => {};
+    if (!section || !stage) return { update: () => {}, measure: () => {} };
 
     const cards = Array.from(stage.querySelectorAll('[data-z-card]'));
     const total = cards.length;
+    let secTop = 0;
+    let secTravel = 1;
+    let lastNearest = -1;
+
+    const measure = () => {
+      const sy = window.scrollY || window.pageYOffset || 0;
+      secTop = section.getBoundingClientRect().top + sy;
+      secTravel = Math.max(1, section.offsetHeight - window.innerHeight);
+    };
 
     const renderDeck = (floatPos) => {
       const clamped = Math.max(0, Math.min(total - 1, floatPos));
       const nearest = Math.round(clamped);
 
-      if (counter) {
-        counter.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      if (nearest !== lastNearest) {
+        lastNearest = nearest;
+        if (counter) {
+          counter.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        }
+        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === nearest));
       }
-      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === nearest));
 
       cards.forEach((card, i) => {
-        const delta = clamped - i; // < 0 ahead in deep Z; 0 focused; > 0 passed forward
+        const delta = clamped - i;
         const absD = Math.abs(delta);
-        if (absD > 1.3) {
-          card.style.opacity = '0';
-          card.style.visibility = 'hidden';
-          card.classList.remove('is-focus');
+        if (absD > 1.35) {
+          if (card.style.visibility !== 'hidden') {
+            card.style.opacity = '0';
+            card.style.visibility = 'hidden';
+            card.classList.remove('is-focus');
+          }
           return;
         }
         card.style.visibility = 'visible';
@@ -172,11 +187,9 @@ function bootstrap() {
         const zPx = delta < 0 ? delta * 460 : delta * 320;
         const xPx = delta < 0 ? sideSign * absD * 70 : sideSign * delta * 180;
         const scale = delta < 0 ? Math.max(0.65, 1 + delta * 0.25) : 1 + delta * 0.22;
-        const blurPx = Math.max(0, (absD - 0.16) * 6.5);
         const opacity = Math.max(0, 1 - Math.pow(absD / 0.85, 1.7));
 
         card.style.transform = `translate3d(${xPx.toFixed(1)}px, 0, ${zPx.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        card.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
         card.style.opacity = opacity.toFixed(3);
         card.classList.toggle('is-focus', absD < 0.42);
       });
@@ -185,48 +198,84 @@ function bootstrap() {
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const idx = Number(dot.getAttribute('data-step') || 0);
-        const sectionTop = section.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
-        const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-        const targetY = sectionTop + (idx / Math.max(1, total - 1)) * travel;
+        const targetY = secTop + (idx / Math.max(1, total - 1)) * secTravel;
         if (lenis) lenis.scrollTo(targetY, { duration: 1.0 });
         else window.scrollTo({ top: targetY, behavior: 'smooth' });
       });
     });
 
+    measure();
     renderDeck(0);
 
-    return () => {
-      const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, -rect.top / travel));
-      renderDeck(p * (total - 1));
+    return {
+      measure,
+      update: (sy) => {
+        const p = Math.max(0, Math.min(1, (sy - secTop) / secTravel));
+        renderDeck(p * (total - 1));
+      }
     };
   }
 
-  const updateSkillsDeck = createForwardDeck('skills', 'skills-stage', 'skills-counter', 'skills-dots');
-  const updateCertsDeck = createForwardDeck('certifications', 'certs-stage', 'certs-counter', 'certs-dots');
+  const skillsDeck = createForwardDeck('skills', 'skills-stage', 'skills-counter', 'skills-dots');
+  const certsDeck = createForwardDeck('certifications', 'certs-stage', 'certs-counter', 'certs-dots');
 
-  // Sync Paper Roll, Skills Deck, and Certifications Deck cleanly with scroll
+  // Cache #works bounds on resize so scroll frames avoid getBoundingClientRect
+  let worksTop = 0;
+  let worksTravel = 1;
+  const measureWorks = () => {
+    if (!worksSection) return;
+    const sy = window.scrollY || window.pageYOffset || 0;
+    worksTop = worksSection.getBoundingClientRect().top + sy;
+    worksTravel = Math.max(1, worksSection.offsetHeight - window.innerHeight);
+  };
+  measureWorks();
+
+  window.addEventListener('resize', () => {
+    remeasureAll();
+  });
+
+  remeasureAll = () => {
+    threadSys.refresh();
+    measureWorks();
+    skillsDeck.measure();
+    certsDeck.measure();
+    lenis?.resize();
+  };
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => remeasureAll());
+  }
+
+  // Single unified scroll frame updater driven directly by Lenis (or native scroll fallback)
   let lastY = window.scrollY || 0;
-  window.addEventListener(
-    'scroll',
-    () => {
-      const sy = window.scrollY || window.pageYOffset || 0;
-      const vel = sy - lastY;
-      lastY = sy;
+  const onScrollFrame = (sy, vel = 0) => {
+    threadSys.update(sy);
 
-      if (worksSection) {
-        const rect = worksSection.getBoundingClientRect();
-        const travel = Math.max(1, worksSection.offsetHeight - window.innerHeight);
-        const p = Math.max(0, Math.min(1, -rect.top / travel));
-        paperRoll.setScrollProgress(p, vel);
-      }
+    if (worksSection) {
+      const p = Math.max(0, Math.min(1, (sy - worksTop) / worksTravel));
+      paperRoll.setScrollProgress(p, vel);
+    }
 
-      updateSkillsDeck();
-      updateCertsDeck();
-    },
-    { passive: true }
-  );
+    skillsDeck.update(sy);
+    certsDeck.update(sy);
+  };
+
+  if (lenis) {
+    lenis.on('scroll', ({ scroll, velocity }) => {
+      onScrollFrame(scroll, velocity);
+    });
+  } else {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const sy = window.scrollY || window.pageYOffset || 0;
+        const vel = sy - lastY;
+        lastY = sy;
+        onScrollFrame(sy, vel);
+      },
+      { passive: true }
+    );
+  }
 
   // Progress bar cells jump cleanly within #works
   rollCells.forEach((cell) => {
