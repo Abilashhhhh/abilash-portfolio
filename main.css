@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Fonarto";
-  src: url("../../vendor/fonts/FonartoRegular.woff") format("woff");
+  src: url("./FonartoRegular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Fonarto";
-  src: url("../../vendor/fonts/FonartoLight.woff") format("woff");
+  src: url("./FonartoLight.woff") format("woff");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Colus";
-  src: url("../../vendor/fonts/ColusRegular.woff") format("woff");
+  src: url("./ColusRegular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Kenoky";
-  src: url("../../vendor/fonts/KENOKY-Light.ttf") format("truetype");
+  src: url("./KENOKY-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "Coffekan";
-  src: url("../../vendor/fonts/coffekan-Regular.ttf") format("truetype");
+  src: url("./coffekan-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: "Chillax";
-  src: url("../../vendor/fonts/Chillax-Regular.woff2") format("woff2");
+  src: url("./Chillax-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: "Chillax";
-  src: url("../../vendor/fonts/Chillax-Medium.woff2") format("woff2");
+  src: url("./Chillax-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;

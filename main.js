@@ -1,9 +1,9 @@
-import { PROJECTS } from './data/projects.js';
-import { runSignatureIntro } from './ui/SignatureLoader.js';
-import { initThreadSystem } from './ui/ThreadSystem.js';
-import { initGrayCursor } from './ui/GrayCursor.js';
-import { initPropagandeHeadings } from './ui/PropagandeHeadingFX.js';
-import { PaperRollStage } from './scenes/PaperRollStage.js';
+import { PROJECTS } from './projects.js';
+import { runSignatureIntro } from './SignatureLoader.js';
+import { initThreadSystem } from './ThreadSystem.js';
+import { initGrayCursor } from './GrayCursor.js';
+import { initPropagandeHeadings } from './PropagandeHeadingFX.js';
+import { PaperRollStage } from './PaperRollStage.js';
 
 function initStudioPortraitShake() {
   const frame = document.getElementById('portrait-frame');

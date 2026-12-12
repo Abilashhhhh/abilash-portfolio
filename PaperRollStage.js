@@ -1,4 +1,4 @@
-import * as THREE from '../../vendor/three.module.min.js';
+import * as THREE from './three.module.min.js';
 
 function createPaperSheetTexture(project) {
   const canvas = document.createElement('canvas');
