@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abilash A — Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Abilash A — Full Stack Web App Developer crafting React, Node.js, Python Flask, MySQL, and interactive web experiences." />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body class="is-loading">
+  <!-- Subtle SVG Film-Grain Overlay (dakshgajjar.com texture) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Propagande.studio Granular Erosion & Pinch Distortion SVG Filter -->
+  <svg class="svg-filters" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="prop-erode-filter" x="-20%" y="-25%" width="140%" height="150%">
+        <feTurbulence id="prop-turb" type="fractalNoise" baseFrequency="0.065 0.085" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap id="prop-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Gray Sunderland Vector Ink Trail Canvas (mix-blend-mode: difference) -->
+  <canvas id="ink-canvas" class="ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gray Sunderland Tool Cursor (Pen / Inverted Link Pen / Eyedropper + Hex Swatch) -->
+  <div id="custom-cursor" class="cursor" data-tool="pen" aria-hidden="true">
+    <span class="cursor-tools">
+      <span class="cursor-tool" data-tool="pen"><i></i></span>
+      <span class="cursor-tool" data-tool="add"><i></i></span>
+      <span class="cursor-tool" data-tool="drop"><i></i></span>
+    </span>
+    <span class="cursor-swatch">
+      <i id="cursor-swatch-box"></i>
+      <b id="cursor-swatch-hex">#050505</b>
+    </span>
+  </div>
+
+  <!-- INTRO SIGNATURE PRELOADER ("ABILASH A" pen-tip stroke-draw) -->
+  <div id="site-loader" class="site-loader" role="dialog" aria-label="Intro Signature">
+    <div class="loader-inner">
+      <svg id="loader-signature" class="loader-signature" viewBox="0 0 1100 340" fill="none" aria-label="Abilash A Signature">
+        <!-- Stroke 1: Flowing "A" left slant & apex & right leg -->
+        <path class="sig-path" d="M 95 245 C 125 185, 165 82, 205 56 C 218 48, 224 62, 220 88 C 212 145, 208 202, 222 238" />
+        <!-- Stroke 2: Sweeping "A" crossbar connecting into "bilash" -->
+        <path class="sig-path" d="M 118 175 C 175 154, 248 148, 286 156 C 304 160, 326 112, 336 66 C 340 50, 322 52, 314 82 C 302 128, 294 218, 324 224 C 350 228, 368 188, 362 162 C 358 148, 342 152, 342 170 C 342 188, 376 196, 396 178 C 404 170, 408 158, 406 168 C 404 188, 406 218, 424 216 C 446 214, 474 132, 486 72 C 490 54, 474 56, 466 84 C 454 130, 448 214, 474 218 C 494 220, 514 196, 526 174 C 538 152, 558 148, 566 168 C 570 180, 562 214, 536 216 C 516 218, 512 182, 532 162 C 548 148, 568 158, 570 184 C 572 204, 586 216, 606 198 C 622 182, 636 150, 646 146 C 656 144, 658 162, 668 186 C 676 204, 668 224, 642 222 C 622 220, 622 198, 644 190 C 668 182, 696 152, 714 82 C 720 58, 704 58, 696 86 C 684 130, 682 214, 694 218 C 704 222, 718 172, 738 166 C 756 162, 756 214, 776 216 C 796 218, 816 192, 830 166" />
+        <!-- Stroke 3: "i" dot -->
+        <path class="sig-path" d="M 412 118 C 414 114, 418 112, 421 116" />
+        <!-- Stroke 4: Final "A" & sweeping underline that curves downward to guide into the portfolio -->
+        <path class="sig-path" d="M 858 226 C 884 166, 922 76, 956 58 C 968 52, 972 68, 966 94 C 958 136, 956 198, 976 226 C 986 238, 1004 218, 998 202 C 980 158, 885 162, 838 174" />
+        <path class="sig-path" d="M 278 274 C 460 256, 730 248, 986 262 C 1065 266, 1035 322, 845 332 C 690 340, 560 365, 550 520" />
+        <circle id="loader-pen" class="loader-pen" cx="-40" cy="-40" r="3.4" />
+      </svg>
+      <div class="loader-caption">
+        <span class="loader-script">Abilash A</span>
+        <span class="loader-role">FULL STACK DEVELOPER · PORTFOLIO</span>
+      </div>
+    </div>
+    <button id="btn-skip-loader" class="loader-skip" type="button" data-cursor="SKIP">SKIP INTRO →</button>
+  </div>
+
+  <!-- Continuous Viewport-Wide Red Thread Layer (#FF3B12) -->
+  <svg id="thread-layer" class="thread-layer" aria-hidden="true">
+    <g id="thread-doc-group">
+      <path id="thread-glow-path" class="thread-glow-path" d="" />
+      <path id="thread-main-path" class="thread-main-path" d="" />
+      <circle id="thread-head-ring" class="thread-head-ring" cx="-50" cy="-50" r="12" />
+      <circle id="thread-head" class="thread-head" cx="-50" cy="-50" r="5" />
+    </g>
+  </svg>
+
+  <!-- Minimal Persistent Header (Daksh Gajjar style) -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" data-cursor="TOP">
+      <span class="brand-monogram">AA</span>
+      <span class="brand-sub">ABILASH A</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#capabilities" data-cursor="STACK">CAPABILITIES</a>
+      <a href="#works" data-cursor="ROLL">PROJECTS</a>
+      <a href="#about" data-cursor="PATH">ABOUT</a>
+      <a href="#skills" data-cursor="CERTS">SKILLS</a>
+      <a href="#contact" data-cursor="TALK">CONTACT</a>
+      <button id="btn-resume-open" class="nav-resume" type="button" data-cursor="CV">RESUME</button>
+    </nav>
+  </header>
+
+  <main id="smooth-content">
+    <!-- SECTION 1: HERO (#050505 Black + Weaving Dual-Layer Red Thread + Kenoky/Coffekan) -->
+    <section id="hero" class="hero section-dark">
+      <!-- Back thread layer weaves behind headline letters -->
+      <svg class="hero-thread-back" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hero-weave-path" d="M -40 210 C 210 140, 390 420, 680 350 C 920 290, 1140 160, 1480 280" />
+      </svg>
+
+      <div class="container hero-inner">
+        <div class="hero-kicker-row">
+          <div class="hero-sig-wrap" data-thread-anchor="sigWrap">
+            <span class="sig-accent">Abilash A</span>
+          </div>
+          <span class="mono-tag">WEB APP &amp; FULL STACK DEVELOPER · TRICHY, IN</span>
+        </div>
+
+        <h1 class="hero-title propagande-heading" data-thread-anchor="hero">
+          I BUILD <br />
+          INTERFACES <br />
+          THAT <em>THINK.</em>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lead">
+            Results-oriented Full Stack Developer crafting responsive React interfaces, Node.js &amp; Python Flask APIs, and relational MySQL architectures.
+          </p>
+          <a href="#capabilities" class="scroll-cue" data-cursor="FOLLOW">
+            <span>SCROLL TO FOLLOW THE THREAD ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTENT & CAPABILITIES (#F1EEE6 Warm Beige + Thread Waypoint Rings) -->
+    <section id="capabilities" class="capabilities section-beige">
+      <div class="container">
+        <div class="cap-top">
+          <div class="cap-heading-col">
+            <span class="mono-tag tag-red">01 // INTENT · INTERACTION · SYSTEM</span>
+            <h2 class="display-h2 propagande-heading">I MAKE CODE<br />FEEL <span class="sig-inline">human.</span></h2>
+          </div>
+
+          <!-- Thread Waypoint: Intent Node + Orbital Skill Rings -->
+          <div class="intent-diagram" data-thread-anchor="intent">
+            <div class="intent-core">
+              <span class="intent-bulb" aria-hidden="true"></span>
+              <span class="mono-tag">INTENT</span>
+              <strong>CAPABILITIES</strong>
+            </div>
+            <div class="waypoint-rings" id="waypoint-rings">
+              <span class="wp-ring"><i></i>REACT.JS</span>
+              <span class="wp-ring"><i></i>JAVASCRIPT</span>
+              <span class="wp-ring"><i></i>NODE.JS</span>
+              <span class="wp-ring"><i></i>FLASK</span>
+              <span class="wp-ring"><i></i>MYSQL</span>
+              <span class="wp-ring"><i></i>REST APIS</span>
+              <span class="wp-ring"><i></i>HTML / CSS</span>
+              <span class="wp-ring"><i></i>AI / ML</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-bands">
+          <article class="cap-band" data-cursor="UI">
+            <span class="mono-tag">01 / FRONTEND</span>
+            <h3>Component-Driven Interfaces</h3>
+            <p>Responsive web apps using HTML5, CSS3, JavaScript, and React.js built for clarity, speed, and clean interaction.</p>
+          </article>
+          <article class="cap-band" data-cursor="API">
+            <span class="mono-tag">02 / BACKEND</span>
+            <h3>REST APIs &amp; Auth Workflows</h3>
+            <p>Server-side routing, authentication, and authorization flows engineered with Node.js, Express.js, and Python Flask.</p>
+          </article>
+          <article class="cap-band" data-cursor="DATA">
+            <span class="mono-tag">03 / DATABASES</span>
+            <h3>Relational &amp; Document Schemas</h3>
+            <p>Structured MySQL, SQLite, and MongoDB schema design supporting reliable CRUD pipelines and data integrity.</p>
+          </article>
+          <article class="cap-band" data-cursor="AI">
+            <span class="mono-tag">04 / APPLIED AI</span>
+            <h3>Smart Classification &amp; Models</h3>
+            <p>Integrating TensorFlow image classification and Scikit-learn Random Forest pipelines into practical Flask applications.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SELECTED WORKS — ANIMATICSS PAPER-ROLL PROJECT EXPLORER (#050505 Black) -->
+    <section id="works" class="works-roll-section section-dark">
+      <div class="works-anchor-top" data-thread-anchor="worksTop" aria-hidden="true"></div>
+      <div class="works-anchor-mid" data-thread-anchor="worksMid" aria-hidden="true"></div>
+      <div class="works-anchor-bot" data-thread-anchor="worksBot" aria-hidden="true"></div>
+      <div class="works-sticky">
+        <div class="works-top-bar">
+          <span class="mono-tag tag-red">02 // SELECTED WORKS · PAPER ROLL</span>
+          <span class="works-hint mono-tag">SCROLL TO UNROLL · HOVER SHEET TO PEEL · CLICK TO INSPECT</span>
+        </div>
+
+        <!-- 3D Helical Paper Roll WebGL Stage (animaticss.com style) -->
+        <canvas id="paper-roll-canvas" aria-label="Interactive 3D Paper Roll Project Explorer"></canvas>
+
+        <!-- Dynamic Horizontal Marquee Behind Active Peel Slit -->
+        <div class="roll-marquee" aria-hidden="true">
+          <div class="roll-marquee-track" id="roll-marquee-track">
+            <span>BOOKTIX — EVENT TICKETING · REACT + FLASK ·</span>
+            <span>BOOKTIX — EVENT TICKETING · REACT + FLASK ·</span>
+          </div>
+        </div>
+
+        <!-- Active Project Quick Meta + Animaticss Bottom Bar -->
+        <div class="works-bottom-bar">
+          <div class="works-active-info">
+            <span class="sig-inline" id="roll-proj-script">01 / Live Deployment</span>
+            <h3 id="roll-proj-title">BOOKTIX</h3>
+          </div>
+
+          <div class="works-progress">
+            <span class="works-counter" id="roll-counter">01/04</span>
+            <div class="works-cells" id="roll-cells">
+              <button type="button" class="roll-cell is-active" data-idx="0" data-cursor="01" aria-label="Project 1"></button>
+              <button type="button" class="roll-cell" data-idx="1" data-cursor="02" aria-label="Project 2"></button>
+              <button type="button" class="roll-cell" data-idx="2" data-cursor="03" aria-label="Project 3"></button>
+              <button type="button" class="roll-cell" data-idx="3" data-cursor="04" aria-label="Project 4"></button>
+            </div>
+          </div>
+
+          <button id="btn-view-project" class="btn-view-project" type="button" data-cursor="VIEW">
+            [VIEW PROJECT]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT & STUDIO PORTRAIT (#F1EEE6 Warm Beige + Subtle Touch Shake) -->
+    <section id="about" class="about-section section-beige">
+      <div class="container about-grid">
+        <div class="about-photo-col" data-thread-anchor="portrait">
+          <span class="mono-tag tag-red">03 // HUMAN IMPRINT</span>
+          <div class="studio-photo-mount" id="portrait-frame" data-cursor="TOUCH">
+            <div class="studio-mat">
+              <div class="portrait-shake-layer" id="portrait-shake-layer">
+                <img
+                  src="./assets/abilash-portrait.jpg"
+                  alt="Abilash A — Full Stack Developer"
+                  class="portrait-img"
+                />
+                <div class="studio-rim-vignette" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="studio-plate-meta">
+              <span>PLATE 01 · ABILASH A</span>
+              <span>TRICHY, TAMIL NADU</span>
+            </div>
+          </div>
+          <p class="mono-tag portrait-note">HOVER PORTRAIT // KINETIC RESONANCE</p>
+        </div>
+
+        <div class="about-story-col">
+          <h2 class="display-h2 propagande-heading">FROM TRICHY TO<br />SCALABLE <span class="sig-inline">systems.</span></h2>
+          <div class="principles-list">
+            <article class="principle-item" data-thread-node>
+              <span class="p-num">01</span>
+              <div>
+                <h3>B.Sc. Computer Science (2024 – 2027)</h3>
+                <p>St. Joseph’s College (Autonomous), Tiruchirappalli · CGPA: 6.8/10 · Coursework in Python &amp; DBMS, building on 78% Science at Dalmia Higher Secondary School.</p>
+              </div>
+            </article>
+            <article class="principle-item" data-thread-node>
+              <span class="p-num">02</span>
+              <div>
+                <h3>Full Stack Intern — Orvionar Tech (05/2026 – 08/2026)</h3>
+                <p>Engineered responsive React UIs, Node.js &amp; Express.js RESTful APIs, authentication &amp; authorization workflows, and MySQL/MongoDB CRUD schemas.</p>
+              </div>
+            </article>
+            <article class="principle-item" data-thread-node>
+              <span class="p-num">03</span>
+              <div>
+                <h3>Shipped &amp; Upcoming Builds</h3>
+                <p>Deployed <strong>BookTix</strong> and <strong>Hotel Booking Web</strong> on GitHub, while actively developing <strong>AgroSmart AI</strong> with TensorFlow and Random Forest crop models.</p>
+              </div>
+            </article>
+            <article class="principle-item" data-thread-node>
+              <span class="p-num">04</span>
+              <div>
+                <h3>Ready for Bengaluru &amp; Chennai</h3>
+                <p>Bilingual in English &amp; Tamil, seeking Web App / Full Stack Developer roles where debugging rigor meets thoughtful UI craft.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SKILLS & CERTIFICATIONS (#050505 Black — Replaces Achievements) -->
+    <section id="skills" class="skills-section section-dark">
+      <div class="container" data-thread-anchor="skills">
+        <div class="skills-head">
+          <span class="mono-tag tag-red">04 // ARSENAL &amp; CREDENTIALS</span>
+          <h2 class="display-h2 propagande-heading">SKILLS &amp;<br />CERTIFICATIONS</h2>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-box">
+            <h3 class="mono-tag tag-red">CORE COMPETENCIES</h3>
+            <div class="skill-group">
+              <span class="mono-tag">FRONTEND</span>
+              <p>HTML5 · CSS3 · JavaScript · React.js · Three.js</p>
+            </div>
+            <div class="skill-group">
+              <span class="mono-tag">BACKEND</span>
+              <p>Node.js · Express.js · Python · Flask · RESTful APIs</p>
+            </div>
+            <div class="skill-group">
+              <span class="mono-tag">DATABASE &amp; AI</span>
+              <p>MySQL · MongoDB · SQLite · TensorFlow (WIP) · Scikit-learn (WIP)</p>
+            </div>
+            <div class="skill-group">
+              <span class="mono-tag">TOOLS &amp; CRAFT</span>
+              <p>Git · GitHub · VS Code · Problem Solving · Analytical Thinking</p>
+            </div>
+          </div>
+
+          <div class="certs-box">
+            <h3 class="mono-tag tag-red">CERTIFICATIONS &amp; TRAINING</h3>
+            <div class="cert-row">
+              <span class="mono-tag">2026</span>
+              <div>
+                <h4>Full Stack Development</h4>
+                <p>Orvionar Tech — End-to-end React, Node.js, Express, auth &amp; databases.</p>
+              </div>
+            </div>
+            <div class="cert-row">
+              <span class="mono-tag">2025</span>
+              <div>
+                <h4>Typewriting in English (Junior &amp; Senior)</h4>
+                <p>Certified precision &amp; speed across both Junior and Senior grades.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT KNOT FINALE (#050505 Black — Tangled Red Knot "PULL TO UNTANGLE") -->
+    <footer id="contact" class="contact-section section-dark">
+      <div class="container contact-inner">
+        <div class="contact-top">
+          <span class="mono-tag tag-red">05 // END OF THE THREAD</span>
+          <h2 class="display-h2 propagande-heading">HAVE A PROJECT<br />WORTH <span class="sig-inline">untangling?</span></h2>
+        </div>
+
+        <!-- Tangled Red Knot SVG Handle (dakshgajjar.com finale) -->
+        <div class="knot-stage" id="knot-stage" data-thread-anchor="knot">
+          <svg id="knot-svg" class="knot-svg" viewBox="0 0 640 220" fill="none">
+            <path id="knot-tangle" class="knot-tangle" d="M 320 0 C 320 40, 260 55, 290 95 C 330 140, 390 65, 310 60 C 230 55, 225 145, 315 140 C 405 135, 375 65, 310 105 C 265 130, 295 178, 350 155 C 395 136, 368 88, 320 120 C 288 142, 305 182, 320 194" />
+            <path id="knot-straight" class="knot-straight" d="M 320 0 L 320 194" />
+          </svg>
+
+          <button id="btn-untangle" class="knot-handle" type="button" data-cursor="PULL">
+            <span class="handle-ring"></span>
+            <span class="mono-tag" id="knot-label">PULL TO UNTANGLE</span>
+          </button>
+        </div>
+
+        <!-- Untangled Reveal Form & Direct Contacts -->
+        <div class="contact-reveal" id="contact-reveal">
+          <div class="contact-cards">
+            <a href="mailto:abilashofficial3012@gmail.com" class="c-card" data-cursor="MAIL">
+              <span class="mono-tag tag-red">EMAIL</span>
+              <strong>abilashofficial3012@<wbr>gmail.com</strong>
+            </a>
+            <a href="tel:+917603826047" class="c-card" data-cursor="CALL">
+              <span class="mono-tag tag-red">PHONE</span>
+              <strong>+91 76038 26047</strong>
+            </a>
+            <a href="https://github.com/Abilashhhhh" target="_blank" rel="noopener noreferrer" class="c-card" data-cursor="GITHUB">
+              <span class="mono-tag tag-red">GITHUB</span>
+              <strong>github.com/Abilashhhhh</strong>
+            </a>
+            <a href="https://www.linkedin.com/in/abilash-a-67793b32b" target="_blank" rel="noopener noreferrer" class="c-card" data-cursor="LINKEDIN">
+              <span class="mono-tag tag-red">LINKEDIN</span>
+              <strong>linkedin.com/in/abilash-a-67793b32b</strong>
+            </a>
+          </div>
+
+          <form id="quick-contact-form" class="quick-form">
+            <div class="form-row">
+              <input type="text" id="cf-name" placeholder="YOUR NAME" required />
+              <input type="email" id="cf-email" placeholder="YOUR EMAIL" required />
+            </div>
+            <textarea id="cf-msg" rows="3" placeholder="TELL ME ABOUT YOUR ROLE OR PROJECT..." required></textarea>
+            <button type="submit" class="btn-view-project" data-cursor="SEND">SEND SIGNAL ↗</button>
+          </form>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="avail-pill">
+            <span class="green-dot"></span>
+            <span class="mono-tag">AVAILABLE FOR WORK · BENGALURU / CHENNAI</span>
+          </div>
+          <div class="footer-right">
+            <span class="mono-tag">© 2026 ABILASH A</span>
+            <button id="btn-back-top" class="btn-outline-red" type="button" data-cursor="TOP">BACK TO TOP ↑</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" data-cursor="CLOSE">CLOSE [ESC]</button>
+      <span class="mono-tag tag-red" id="modal-status">STATUS</span>
+      <h2 id="modal-title">Project Title</h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-columns">
+        <div>
+          <h4 class="mono-tag tag-red">ARCHITECTURE &amp; HIGHLIGHTS</h4>
+          <ul id="modal-bullets"></ul>
+        </div>
+        <div>
+          <h4 class="mono-tag tag-red">TECH STACK</h4>
+          <div id="modal-stack" class="pill-row"></div>
+          <div id="modal-note" class="modal-note"></div>
+        </div>
+      </div>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Printable Resume Modal -->
+  <div id="resume-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card resume-card">
+      <div class="resume-top-actions no-print">
+        <button id="btn-print-resume" class="btn-view-project" type="button" data-cursor="PRINT">PRINT / SAVE PDF</button>
+        <button id="resume-close" class="modal-close" type="button" data-cursor="CLOSE">CLOSE [ESC]</button>
+      </div>
+      <div class="resume-sheet">
+        <div class="rs-head">
+          <h2>ABILASH A</h2>
+          <p class="mono-tag tag-red">WEB APP DEVELOPER · FULL STACK DEVELOPER</p>
+          <p class="rs-contact">abilashofficial3012@gmail.com | +91 76038 26047 | Trichy, Tamil Nadu | github.com/Abilashhhhh | linkedin.com/in/abilash-a-67793b32b</p>
+        </div>
+        <div class="rs-block">
+          <h3>PROFESSIONAL SUMMARY</h3>
+          <p>Results-oriented Full Stack Developer with hands-on experience building responsive, end-to-end web applications using modern JavaScript frameworks and backend technologies. Skilled in developing RESTful APIs, designing databases, and building clean, user-friendly interfaces with React.</p>
+        </div>
+        <div class="rs-block">
+          <h3>EXPERIENCE</h3>
+          <p><strong>Orvionar Tech</strong> — Full Stack Developer Intern (05/2026 – 08/2026)</p>
+          <ul>
+            <li>Built responsive UI components using HTML, CSS, JavaScript, and React.</li>
+            <li>Developed RESTful APIs with Node.js &amp; Express.js and managed MongoDB/MySQL CRUD schemas.</li>
+            <li>Implemented user authentication &amp; authorization workflows, debugging, and Git/GitHub code reviews.</li>
+          </ul>
+        </div>
+        <div class="rs-block">
+          <h3>PROJECTS</h3>
+          <p><strong>BookTix — Event Management &amp; Ticketing System</strong> (React.js, Python Flask, MySQL) — Live &amp; GitHub</p>
+          <p><strong>Hotel Booking Web</strong> (HTML5, CSS3, JavaScript) — GitHub</p>
+          <p><strong>AgroSmart AI — Smart Agriculture Assistant</strong> (Python, Flask, TensorFlow, Scikit-learn, SQLite) — <em>In Progress</em></p>
+        </div>
+        <div class="rs-block">
+          <h3>EDUCATION &amp; CERTIFICATIONS</h3>
+          <p><strong>B.Sc. Computer Science</strong>, St. Joseph’s College (Autonomous), Tiruchirappalli (2024 – 2027) · CGPA: 6.8/10</p>
+          <p><strong>Grade 12 (Science)</strong>, Dalmia Higher Secondary School, Dalmiapuram (2023 – 2024) · 78%</p>
+          <p><strong>Certifications:</strong> Full Stack Development — Orvionar Tech (2026) · Typewriting in English [Junior &amp; Senior] (2025)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor UMD Libraries -->
+  <script src="./vendor/lenis.min.js"></script>
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <!-- Main ES Module Entry -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
