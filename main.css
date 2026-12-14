@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Bastliga One";
+  src: url("./BastligaOne.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("./JetBrainsMono-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -18,22 +26,6 @@
   font-family: "Fonarto";
   src: url("./FonartoRegular.woff") format("woff");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("./JetBrainsMono-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("./JetBrainsMono-Bold.woff2") format("woff2");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -360,11 +352,35 @@ html:not(.has-cursor) .ink-canvas {
   overflow: visible;
 }
 
-.sig-path {
+.coffekan-svg-sign {
+  font-family: "Bastliga One", "Coffekan", cursive, serif;
+  font-weight: 400;
+  font-size: 172px;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sig-letter {
+  font-family: "Bastliga One", "Coffekan", cursive, serif;
+  font-weight: 400;
+  font-size: 172px;
   stroke: var(--red);
-  stroke-width: 2.6px;
+  stroke-width: 1.9px;
   stroke-linecap: round;
   stroke-linejoin: round;
+  fill: rgba(255, 59, 18, 0);
+  transition: fill 0.35s ease;
+}
+
+.sig-letter.is-filled {
+  fill: var(--red);
+}
+
+.sig-flourish {
+  stroke: var(--red);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
 }
 
 .loader-pen {
@@ -380,17 +396,12 @@ html:not(.has-cursor) .ink-canvas {
   gap: 6px;
 }
 
-.loader-script {
-  font-family: var(--font-script);
-  font-size: clamp(28px, 4vw, 42px);
-  color: var(--beige);
-  opacity: 0.9;
-}
-
 .loader-role {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: var(--muted-dark);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--beige);
 }
 
 .loader-skip {
