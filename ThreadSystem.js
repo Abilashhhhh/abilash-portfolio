@@ -21,6 +21,7 @@ export function initThreadSystem() {
     { el: document.querySelector('[data-thread-anchor="skillsBot"]'), side: 0.82, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="certsTop"]'), side: 0.18, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="certsBot"]'), side: 0.8, yRatio: 0.5 },
+    { el: document.querySelector('[data-thread-anchor="hobbies"]'), side: 0.22, yRatio: 0.5 },
     { el: document.querySelector('[data-thread-anchor="knot"]'), side: 0.5, yRatio: 0.08 }
   ].filter((a) => a.el);
 
